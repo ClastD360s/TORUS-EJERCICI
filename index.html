@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARE U SURE?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quintessential&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./src/css/cssFuncional.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.138.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.138.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+
+    <audio id="soundScreen" autoplay loop>
+        <source src="" type="audio/wav">
+    </audio>
+
+    <!-- Pantalla de Menú Inicial --><div id="MenuScreen" class="screen">
+        <span class="jittery">ARE YOU SURE?</span>
+        <div style="margin-top: 30px;">
+            <button id="playGame" onclick="loadScreen(2)">YES!</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA DE CARGA ACTUALIZADA --><div id="loadingScreen" class="screen">
+        <div id="spiral" class="spiral"></div>
+        <div id="spiral2" class="spiral"></div>
+    </div>
+
+    <!-- Pantalla del Juego (el canvas de Three.js se añadirá aquí) --><div id="gameScreen" class="screen">
+        	<div id="info">
+			Octree threejs demo - basic collisions with static triangle mesh<br />
+			MOUSE to look around and to throw balls<br/>
+			WASD to move and SPACE to jump
+		</div>
+		<div id="container"></div>
+        
+        
+        <div class="debug-buttons">
+            <button onclick="loadScreen(1)">Home</button>
+            <button onclick="loadScreen(3)">Winner</button>
+            <button onclick="loadScreen(4)">GameOver</button>
+        </div>
+        </div>
+        <!-- FIN: ELEMENTOS DE LA INTERFAZ DE GEMINI --></div>
+
+
+    <!-- Pantalla de Ganador --><div id="WinnerScreen" class="screen">
+        <span>Winner!</span>
+        <div style="margin-top: 30px;">
+            <button id="playAgain" onclick="loadScreen(2)">Play again!</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Perdedor --><div id="LoserScreen" class="screen">
+        <span>Game Over</span>
+        <div style="margin-top: 30px;">
+            <button id="playAgain2" onclick="loadScreen(2)">Play again!</button>
+        </div>
+    </div>
+
+    <script src="./src/js/logicaPantallas.js"></script>
+    <script type="module" src="./src/js/game.js"></script>
+</body>
+
+</html>
+
